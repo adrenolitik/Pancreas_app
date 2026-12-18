@@ -6,6 +6,8 @@ Interactive program for the **pancreas**, built on the
 [Radiomics Atlas (RADAPT)](https://github.com/adrenolitik/Radiomics-Atlas)
 pancreas data (healthy controls).
 
+Русская версия: [README_RU.md](README_RU.md)
+
 ## Features
 
 - **Atlas EDA** — load pancreas radiomics (`pancreas.xlsx`, NC/PVP), summary
