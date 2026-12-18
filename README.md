@@ -1,2 +1,50 @@
 # Pancreas_app
-Interactive pancreas radiomics program based on mAIstro and Radiomics Atlas (RADAPT).
+
+Interactive program for the **pancreas**, built on the
+[mAIstro](https://github.com/eltzanis/mAIstro) multi-agent framework
+(radiomics extraction, exploratory data analysis) and the
+[Radiomics Atlas (RADAPT)](https://github.com/adrenolitik/Radiomics-Atlas)
+pancreas data (healthy controls).
+
+## Features
+
+- **Atlas EDA** — load pancreas radiomics (`pancreas.xlsx`, NC/PVP), summary
+  statistics, histograms, PCA, KMeans clustering.
+- **Radiomics extraction** — upload a CT image + pancreas mask (NIfTI),
+  extract radiomic features with PyRadiomics and download as CSV.
+- **NC vs PVP comparison** — compare feature distributions between
+  non-contrast and contrast-enhanced scans.
+
+## Requirements
+
+- Python 3.10+
+- See `requirements.txt`
+
+## Setup
+
+```bash
+git clone https://github.com/adrenolitik/Pancreas_app.git
+cd Pancreas_app
+pip install -r requirements.txt
+```
+
+Place the pancreas data files from Radiomics-Atlas into the expected paths:
+
+```
+contrast-enhanced/parenchymal-organs/pancreas.xlsx
+non-contrast-enhanced/parenchymal-organs/pancreas.xlsx
+```
+
+(Or download them from the Radiomics-Atlas repository.)
+
+## Run
+
+```bash
+python pancreas_app.py
+```
+
+Then open the printed URL in a browser.
+
+## License
+
+Apache 2.0 (program). Radiomics Atlas data is CC-BY-NC-ND 4.0.
