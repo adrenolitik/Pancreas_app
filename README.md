@@ -16,6 +16,11 @@ pancreas data (healthy controls).
   extract radiomic features with PyRadiomics and download as CSV.
 - **NC vs PVP comparison** — compare feature distributions between
   non-contrast and contrast-enhanced scans.
+- **ML model** — train a Random Forest (classification of sex or regression
+  of age) on atlas features joined with patient metadata; shows metrics and
+  feature importance.
+- **i18n** — UI in Russian or English via `PANCREAS_LANG` (ru/en).
+- **Caching** — atlas Excel files are cached in memory after first load.
 
 ## Requirements
 
@@ -30,6 +35,7 @@ Environment variables (all optional):
   (`contrast-enhanced/.../pancreas.xlsx` and
   `non-contrast-enhanced/.../pancreas.xlsx`). Defaults to the program
   directory.
+- `PANCREAS_LANG` — UI language: `ru` (default) or `en`.
 - `PANCREAS_PORT` (or `PORT`) — server port. Defaults to `7860`.
 
 If the data files are missing, the program prints a clear error listing
@@ -48,6 +54,7 @@ Place the pancreas data files from Radiomics-Atlas into the expected paths:
 ```
 contrast-enhanced/parenchymal-organs/pancreas.xlsx
 non-contrast-enhanced/parenchymal-organs/pancreas.xlsx
+Patient level data.xlsx
 ```
 
 (Or download them from the Radiomics-Atlas repository.)
