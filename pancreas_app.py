@@ -41,13 +41,11 @@ def _missing_data_message():
     missing = [p for p in ATLAS.values() if not os.path.exists(p)]
     if not missing:
         return None
-    lines = ["Не найдены файлы данных атласа поджелудочной:"]
-    for p in missing:
-        lines.append(f"  - {p}")
-    lines.append("")
-    lines.append("Укажите каталог с данными через переменную окружения PANCREAS_DATA_DIR")
-    lines.append("или поместите файлы pancreas.xlsx в ожидаемые пути (см. README).")
-    return "\n".join(lines)
+    return (
+        "Не найдены файлы данных атласа поджелудочной:\n"
+        + "\n".join(f"  - {p}" for p in missing)
+        + "\n\nУкажите каталог через PANCREAS_DATA_DIR или см. README."
+    )
 
 
 def to_path(x):
@@ -132,7 +130,7 @@ def cluster_plot(mode, k):
     pca = PCA(n_components=2, random_state=42)
     Z = pca.fit_transform(Xs)
     fig, ax = plt.subplots(figsize=(6, 4))
-    sc = ax.scatter(Z[:, 0], Z[:, 1], c=labels, cmap="tab10", alpha=0.6, s=20)
+    ax.scatter(Z[:, 0], Z[:, 1], c=labels, cmap="tab10", alpha=0.6, s=20)
     ax.set_title(f"KMeans (k={int(k)}) на признаках поджелудочной")
     fig.tight_layout()
     return fig
@@ -171,9 +169,7 @@ def extract_features(image_file, mask_file):
             labels = [1]
 
         extractor = featureextractor.RadiomicsFeatureExtractor()
-        # conservative defaults matching RADAPT harmonisation
-        extractor.settings["binWidth"] = 25
-        extractor.settings["resampledPixelSpacing"] = [4, 4, 4]
+        extractor.settings["binWidth"] = 25  # match RADAPT harmonisation
 
         rows = []
         for lab in labels:
@@ -241,14 +237,6 @@ with gr.Blocks(title="mAIstro — Поджелудочная железа") as d
         btn_cmp = gr.Button("Сравнить распределения")
         cmp_plot = gr.Plot()
         btn_cmp.click(compare_feature, inputs=feat_dd2, outputs=cmp_plot)
-
-    with gr.Tab("4. О программе"):
-        gr.Markdown(
-            "**Источники:**\n"
-            "- mAIstro: multi-agent framework for radiomics/DL (Apache 2.0).\n"
-            "- Radiomics Atlas (RADAPT): радиомические признаки 53 органов, включая поджелудочную.\n"
-            "- PyRadiomics, SimpleITK, scikit-learn, Gradio.\n"
-        )
 
 
 if __name__ == "__main__":
