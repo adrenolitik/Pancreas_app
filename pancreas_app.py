@@ -407,6 +407,7 @@ with gr.Blocks(title=t("title")) as demo:
         btn_cmp.click(compare_feature, inputs=feat_dd2, outputs=cmp_plot)
 
     with gr.Tab(t("tab_ml")):
+        ml_mode = gr.Radio(MODES, value=MODES[0], label=t("mode"))
         task_radio = gr.Radio(
             [("classification", t("cls")), ("regression", t("reg"))],
             value="classification", label=t("ml_task"),
@@ -414,7 +415,7 @@ with gr.Blocks(title=t("title")) as demo:
         btn_train = gr.Button(t("btn_train"))
         metrics_out = gr.Textbox(lines=15, label=t("metrics"))
         imp_plot = gr.Plot(label=t("importance"))
-        btn_train.click(train_model, inputs=[mode, task_radio],
+        btn_train.click(train_model, inputs=[ml_mode, task_radio],
                         outputs=[metrics_out, imp_plot])
 
 if __name__ == "__main__":
