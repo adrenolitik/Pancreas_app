@@ -28,10 +28,26 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.environ.get("PANCREAS_DATA_DIR", BASE_DIR)
+PORT = int(os.environ.get("PANCREAS_PORT") or os.environ.get("PORT", "7860"))
+
 ATLAS = {
-    "Контраст (PVP)": os.path.join(BASE_DIR, "contrast-enhanced", "parenchymal-organs", "pancreas.xlsx"),
-    "Без контраста (NC)": os.path.join(BASE_DIR, "non-contrast-enhanced", "parenchymal-organs", "pancreas.xlsx"),
+    "Контраст (PVP)": os.path.join(DATA_DIR, "contrast-enhanced", "parenchymal-organs", "pancreas.xlsx"),
+    "Без контраста (NC)": os.path.join(DATA_DIR, "non-contrast-enhanced", "parenchymal-organs", "pancreas.xlsx"),
 }
+
+
+def _missing_data_message():
+    missing = [p for p in ATLAS.values() if not os.path.exists(p)]
+    if not missing:
+        return None
+    lines = ["Не найдены файлы данных атласа поджелудочной:"]
+    for p in missing:
+        lines.append(f"  - {p}")
+    lines.append("")
+    lines.append("Укажите каталог с данными через переменную окружения PANCREAS_DATA_DIR")
+    lines.append("или поместите файлы pancreas.xlsx в ожидаемые пути (см. README).")
+    return "\n".join(lines)
 
 
 def to_path(x):
@@ -43,7 +59,13 @@ def to_path(x):
 
 
 def load_atlas(mode):
-    return pd.read_excel(ATLAS[mode])
+    path = ATLAS[mode]
+    if not os.path.exists(path):
+        raise FileNotFoundError(
+            f"Файл данных не найден: {path}\n"
+            "Укажите каталог с данными через PANCREAS_DATA_DIR или см. README."
+        )
+    return pd.read_excel(path)
 
 
 def eda_summary(mode):
@@ -230,4 +252,7 @@ with gr.Blocks(title="mAIstro — Поджелудочная железа") as d
 
 
 if __name__ == "__main__":
-    demo.launch(server_name="0.0.0.0", server_port=3004, share=False)
+    msg = _missing_data_message()
+    if msg:
+        print(msg)
+    demo.launch(server_name="0.0.0.0", server_port=PORT, share=False)

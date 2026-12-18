@@ -20,6 +20,19 @@ pancreas data (healthy controls).
 - Python 3.10+
 - See `requirements.txt`
 
+## Configuration
+
+Environment variables (all optional):
+
+- `PANCREAS_DATA_DIR` — directory containing the atlas data files
+  (`contrast-enhanced/.../pancreas.xlsx` and
+  `non-contrast-enhanced/.../pancreas.xlsx`). Defaults to the program
+  directory.
+- `PANCREAS_PORT` (or `PORT`) — server port. Defaults to `7860`.
+
+If the data files are missing, the program prints a clear error listing
+the expected paths.
+
 ## Setup
 
 ```bash
